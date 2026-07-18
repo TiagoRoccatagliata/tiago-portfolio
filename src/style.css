@@ -24,6 +24,14 @@ h2 {
   margin-top: 5rem;
 }
 
+.subtitle {
+  width: 100%;
+  max-width: 68rem;
+  margin: 3rem 0 0;
+  padding: 0 1rem;
+  text-align: left;
+}
+
 .container {
   display: flex;
   flex-direction: row;
