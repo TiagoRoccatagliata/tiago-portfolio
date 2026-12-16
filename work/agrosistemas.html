@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agrosistemas · Tiago Roccatagliata</title>
+    <meta
+      name="description"
+      content="Migrating a Visual Basic 6 ERP for agricultural businesses to a Next.js web system: the accounting and freight modules, checked against the legacy system screen by screen."
+    />
+    <link rel="icon" type="image/svg+xml" href="/green.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vuuabwf37m");
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="/">Tiago Roccatagliata</a>
+        <nav aria-label="Sections">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="head">
+          <h1>Moving a Visual Basic 6 ERP to the web</h1>
+          <p>
+            Agrosistemas sells management software to agricultural businesses. Its ERP is a
+            desktop application with many years of rules in it. I am one of five engineers
+            rebuilding it as a web system, with AI agents on every ticket.
+          </p>
+        </div>
+
+        <dl class="spec">
+          <div>
+            <dt>Role</dt>
+            <dd>Software developer, full time</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>2025 to now</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Next.js, TypeScript, SQL Server, Python</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd>
+              <a href="https://agrosistemas.com.ar" target="_blank" rel="noopener">agrosistemas.com.ar</a>
+            </dd>
+          </div>
+        </dl>
+
+        <figure class="shot wide">
+          <video autoplay muted loop playsinline poster="/src/media/agrosistemas.jpg">
+            <source src="/src/media/agrosistemas.mp4" type="video/mp4" />
+          </video>
+        </figure>
+
+        <section class="block">
+          <h2>Problem</h2>
+          <div class="text">
+            <p>
+              The old ERP is the only complete description of what it does. The rules live in the
+              code of hundreds of forms and in the stored procedures behind them. Customers use
+              both systems side by side during the migration, so a screen that looks finished
+              and gives a different number is a bug.
+            </p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>What I own</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>Accounting</dt>
+              <dd>
+                Treasury (payments, receipts, cheques, bank reconciliation), customer and
+                supplier accounts, tax reports and the chart of accounts.
+              </dd>
+            </div>
+            <div>
+              <dt>Freight</dt>
+              <dd>
+                Built from the first commit, in six phases: fleet, tariffs that reproduce the
+                legacy arithmetic, freight orders, reports, invoicing with credit notes, and an
+                audit of the result.
+              </dd>
+            </div>
+            <div>
+              <dt>Company website</dt>
+              <dd>My first project there, rebuilt alone. It is the recording above.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block">
+          <h2>Method</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>Audit every screen against the legacy</dt>
+              <dd>
+                Behaviour, permissions, exports and speed, compared with the old form and its
+                stored procedure. Each difference becomes a ticket with the evidence attached.
+              </dd>
+            </div>
+            <div>
+              <dt>Parity first</dt>
+              <dd>
+                The web reproduces the legacy result even when it looks odd. It is corrected only
+                when the legacy figure is wrong, and the owner of the legacy system decides.
+              </dd>
+            </div>
+            <div>
+              <dt>Teach the agent the domain</dt>
+              <dd>
+                I write the instructions agents load for a module, such as freight rules or how
+                the legacy stores dates, so a new session starts from what the last one learned.
+              </dd>
+            </div>
+            <div>
+              <dt>Make the legacy readable</dt>
+              <dd>
+                Our code indexer ignored the VB6 forms. I wrote a Python layer that adds about
+                17,000 procedures, the calls between them and a list of code that is never
+                reached, so an agent can trace a button down to the table it writes.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block">
+          <h2>What the audits caught</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>One cent on fourteen digits</dt>
+              <dd>
+                A balance differed from the legacy by a cent on very large amounts. The
+                cause was floating point rounding in JavaScript.
+              </dd>
+            </div>
+            <div>
+              <dt>The month that changed at 9 pm</dt>
+              <dd>
+                A period was derived from the browser's clock in UTC. On the last evening of a
+                month, in Argentina, the report ran for the next one.
+              </dd>
+            </div>
+            <div>
+              <dt>Two documents, one number</dt>
+              <dd>
+                A batch took its document number outside the transaction and without the lock
+                the legacy uses, so two users could issue the same number.
+              </dd>
+            </div>
+            <div>
+              <dt>Same procedure, different total</dt>
+              <dd>
+                A commission report disagreed with the legacy while calling the same stored
+                procedure. The two connections used a different SQL Server arithmetic setting.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <nav class="onward" aria-label="More work">
+          <a href="/#work">All work</a>
+          <a href="/work/vetcloud.html">Next: VetCloud</a>
+        </nav>
+      </main>
+
+      <footer>Mar del Plata, 2026</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

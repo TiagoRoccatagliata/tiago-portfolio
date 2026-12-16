@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with AI agents · Tiago Roccatagliata</title>
+    <meta name="description" content="The rules I use to build production software with AI agents: one written standard, small pull requests with a stated risk, and no agent access to production." />
+    <link rel="icon" type="image/svg+xml" href="/green.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vuuabwf37m");
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="/">Tiago Roccatagliata</a>
+        <nav aria-label="Sections">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="head">
+          <h1>Working with AI agents</h1>
+          <p>I run several products alone, so agents write most of the code. I decide, review, merge and operate. These are the rules that make that safe.</p>
+        </div>
+
+        <section class="block">
+          <h2>Rules</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>One written standard</dt>
+              <dd>A single document answers each technical decision for all my products, with its reason. Every repository points to it and the agents read it.</dd>
+            </div>
+            <div>
+              <dt>Read before building</dt>
+              <dd>Each module has a description of its business rules. A change starts by checking what already exists.</dd>
+            </div>
+            <div>
+              <dt>Small pull requests, stated risk</dt>
+              <dd>One thing per pull request. Each says what changed, its risk as red, yellow or green, how to test it and what I must look at.</dd>
+            </div>
+            <div>
+              <dt>No agent touches production</dt>
+              <dd>They do not merge, deploy or run anything on live data. I ship every change and I answer for it.</dd>
+            </div>
+            <div>
+              <dt>Guard rails in the database</dt>
+              <dd>Row-level security and shared schemas turn the mistakes an agent is most likely to make into errors instead of data leaks.</dd>
+            </div>
+            <div>
+              <dt>Teach the domain once</dt>
+              <dd>What a session learns about a module goes into instructions the next session loads, so the same question is not investigated twice.</dd>
+            </div>
+            <div>
+              <dt>Tools where the agent is blind</dt>
+              <dd>When our code indexer could not read Visual Basic 6, I extended it. See <a href="/work/agrosistemas.html">Agrosistemas</a>.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <nav class="onward" aria-label="More work">
+          <a href="/#work">All work</a>
+          <a href="/work/agrosistemas.html">Next: Agrosistemas</a>
+        </nav>
+      </main>
+
+      <footer>Mar del Plata, 2026</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

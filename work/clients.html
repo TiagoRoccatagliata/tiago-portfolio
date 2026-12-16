@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client sites · Tiago Roccatagliata</title>
+    <meta name="description" content="Websites built or migrated for local businesses, and the server, backups and security behind them." />
+    <link rel="icon" type="image/svg+xml" href="/green.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vuuabwf37m");
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="/">Tiago Roccatagliata</a>
+        <nav aria-label="Sections">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="head">
+          <h1>Client sites</h1>
+          <p>I build and migrate websites for local businesses, most of them with the design studio Estudio Antelo, and I host them on a server I administer.</p>
+        </div>
+        <figure class="shot wide">
+          <video autoplay muted loop playsinline poster="/src/media/aquasol.jpg">
+            <source src="/src/media/aquasol.mp4" type="video/mp4" />
+          </video>
+        </figure>
+
+        <section class="block">
+          <h2>Sites</h2>
+          <div class="scroll">
+            <table class="sites">
+              <thead>
+                <tr>
+                  <th scope="col">Site</th>
+                  <th scope="col">What I did</th>
+                  <th scope="col">Built with</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="https://aquasol.com.ar" target="_blank" rel="noopener">Aquasol</a></th>
+                  <td>Water park. Migrated from a legacy site. 1.77 million requests and 18,000 visitors a month, 67% served from cache.</td>
+                  <td>Next.js</td>
+                </tr>
+                <tr>
+                  <th scope="row">Laboratorio Pueyrredón</th>
+                  <td>Clinical laboratory. No framework on purpose. The Instagram feed is refreshed by a daily job, so there is no backend.</td>
+                  <td>HTML, CSS, Vite</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="https://47flete.com" target="_blank" rel="noopener">47 Flete</a></th>
+                  <td>Moving and storage company. Design to deployment.</td>
+                  <td>TypeScript</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bioparque Batán</th>
+                  <td>Migrated and maintained.</td>
+                  <td>PHP</td>
+                </tr>
+                <tr>
+                  <th scope="row">Argentina Wells</th>
+                  <td>Migrated and maintained.</td>
+                  <td>PHP</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sutra Yoga</th>
+                  <td>Migrated and maintained.</td>
+                  <td>PHP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>The server</h2>
+          <div class="text">
+            <p>All of them run on one VPS with Dokploy. Each site is a Docker build behind a reverse proxy with HTTPS.</p>
+            <p>I handle the security hardening, the backups and the updates for every client.</p>
+          </div>
+        </section>
+
+        <nav class="onward" aria-label="More work">
+          <a href="/#work">All work</a>
+          <a href="/work/ai.html">Next: Working with AI agents</a>
+        </nav>
+      </main>
+
+      <footer>Mar del Plata, 2026</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

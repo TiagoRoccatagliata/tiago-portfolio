@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetCloud · Tiago Roccatagliata</title>
+    <meta name="description" content="A multi-tenant ERP for farm-supply and veterinary stores: sales, stock by lot, customer accounts and electronic invoicing. Built and run by one engineer." />
+    <link rel="icon" type="image/svg+xml" href="/green.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vuuabwf37m");
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="/">Tiago Roccatagliata</a>
+        <nav aria-label="Sections">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="head">
+          <h1>VetCloud</h1>
+          <p>An ERP for farm-supply and veterinary stores: counter sales, stock by lot, customer accounts, cash and electronic invoicing. I founded it and I am its only engineer.</p>
+        </div>
+        <dl class="spec">
+          <div>
+            <dt>Role</dt>
+            <dd>Founder, sole engineer</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>2026 to now, in production</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>NestJS, Prisma, PostgreSQL, Next.js</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd><a href="https://vetcloud.com.ar" target="_blank" rel="noopener">vetcloud.com.ar</a></dd>
+          </div>
+        </dl>
+        <figure class="shot wide">
+          <img src="/src/media/vetcloud-deudores.webp" alt="List of customers who owe money, with totals split into 0 to 30, 31 to 60, 61 to 90 and over 91 days" />
+        </figure>
+
+        <section class="block">
+          <h2>Problem</h2>
+          <div class="text">
+            <p>These stores sell on credit to customers they have known for years. The owner needs to know who owes what and since when, what is in stock in each branch, and which lot expires first.</p>
+            <p>Most of them run on an old desktop program, a spreadsheet and a notebook.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Decisions</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>The database separates the stores</dt>
+              <dd>Every table has row-level security by organization. A query that forgets its filter returns nothing from another store, because PostgreSQL refuses it.</dd>
+            </div>
+            <div>
+              <dt>Login has its own database role</dt>
+              <dd>It can only touch identity tables. The application role cannot read passwords or sessions.</dd>
+            </div>
+            <div>
+              <dt>One schema for API and form</dt>
+              <dd>The API validates a request with the same Zod schema the browser form uses. A new field cannot exist on one side only.</dd>
+            </div>
+            <div>
+              <dt>Stock is a ledger</dt>
+              <dd>Nothing edits the stock figure. Every change is a movement tied to the document that caused it, so a wrong number can be traced.</dd>
+            </div>
+            <div>
+              <dt>Invoice numbers inside the transaction</dt>
+              <dd>The number is taken under a row lock in the same transaction that saves the invoice. Two cashiers cannot get the same one, and a failed save leaves no gap.</dd>
+            </div>
+          </dl>
+        </section>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="/src/media/vetcloud-mostrador.webp" alt="Counter sale screen" /></div>
+            <figcaption>Counter sales</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="/src/media/vetcloud-existencias.webp" alt="Stock list by product and lot" /></div>
+            <figcaption>Stock by product and lot</figcaption>
+          </figure>
+        </div>
+
+        <section class="block">
+          <h2>Running it</h2>
+          <div class="text">
+            <p>Every change goes through lint, type checks, unit tests and end-to-end tests against a real PostgreSQL before an image is built. It deploys to a server I administer, and errors from the API and the web app are tracked.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>In hindsight</h2>
+          <div class="text">
+            <p>I would make the test pipeline a required check from the first commit. It exists now, but for a while a merge did not depend on it.</p>
+          </div>
+        </section>
+
+        <nav class="onward" aria-label="More work">
+          <a href="/#work">All work</a>
+          <a href="/work/coopa.html">Next: COOPA</a>
+        </nav>
+      </main>
+
+      <footer>Mar del Plata, 2026</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

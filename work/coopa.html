@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COOPA · Tiago Roccatagliata</title>
+    <meta name="description" content="A multi-tenant product where school cooperatives in Buenos Aires Province enter each receipt once and get their annual report and legal books generated." />
+    <link rel="icon" type="image/svg+xml" href="/green.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vuuabwf37m");
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <a class="me" href="/">Tiago Roccatagliata</a>
+        <nav aria-label="Sections">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="head">
+          <h1>COOPA</h1>
+          <p>School cooperatives in Buenos Aires Province are run by volunteer parents and must file an annual report and keep legal books. In COOPA they enter each receipt once and the rest is generated.</p>
+        </div>
+        <dl class="spec">
+          <div>
+            <dt>Role</dt>
+            <dd>Founder, sole engineer</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>2026 to now, in production</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Django, PostgreSQL, React, TypeScript</dd>
+          </div>
+          <div>
+            <dt>Live</dt>
+            <dd><a href="https://coopa.com.ar" target="_blank" rel="noopener">coopa.com.ar</a></dd>
+          </div>
+        </dl>
+        <figure class="shot wide">
+          <img src="/src/media/coopa-panel.webp" alt="COOPA dashboard with petty cash, bank balance, pending deposits and the latest receipts" />
+        </figure>
+
+        <section class="block">
+          <h2>Problem</h2>
+          <div class="text">
+            <p>The treasurer changes often and is rarely an accountant. The books are paper folders and a spreadsheet inherited from the last treasurer.</p>
+            <p>The province still expects the annual report to match the receipts, line by line.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Decisions</h2>
+          <dl class="rows decisions">
+            <div>
+              <dt>One receipt, one transaction</dt>
+              <dd>Saving a receipt creates the cash or bank movement, the supplier account entry, the accounting entry and the report line together. The books cannot disagree with the cash.</dd>
+            </div>
+            <div>
+              <dt>Isolation that fails closed</dt>
+              <dd>Each cooperative only sees its own data, enforced in three layers. If the context is ever missing, a query returns nothing instead of everything.</dd>
+            </div>
+            <div>
+              <dt>A document per module</dt>
+              <dd>The rules come from provincial regulation and are not obvious from code. Each module has a written description that changes in the same pull request as the code.</dd>
+            </div>
+            <div>
+              <dt>A guide for the accountant</dt>
+              <dd>Kept in the repository next to the code, because the accountant is a user too.</dd>
+            </div>
+          </dl>
+        </section>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="/src/media/coopa-comprobantes.webp" alt="List of receipts" /></div>
+            <figcaption>Receipts</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="/src/media/coopa-pia.webp" alt="Annual report generated from the receipts" /></div>
+            <figcaption>The annual report, generated</figcaption>
+          </figure>
+        </div>
+
+        <section class="block">
+          <h2>In hindsight</h2>
+          <div class="text">
+            <p>I built the backend on Django and my later products on NestJS. Keeping two stacks alive alone is expensive, so I am porting COOPA to the common one without moving a route until it is verified against production.</p>
+            <p>I would also put tenant isolation in the database, as I later did in VetCloud.</p>
+          </div>
+        </section>
+
+        <nav class="onward" aria-label="More work">
+          <a href="/#work">All work</a>
+          <a href="/work/clients.html">Next: Client sites</a>
+        </nav>
+      </main>
+
+      <footer>Mar del Plata, 2026</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
