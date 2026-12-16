@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineConfig({
+  preview: {
+    allowedHosts: ['roccatagliata.dev', 'www.roccatagliata.dev'],
+  },
   build: {
     rollupOptions: {
       input: {
