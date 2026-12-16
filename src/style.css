@@ -415,6 +415,110 @@ code {
   border-top: 1px solid var(--line);
 }
 
+/* ---------- Call trace (Agrosistemas) ---------- */
+
+.trace .ask {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  max-width: 30em;
+}
+
+.trace ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2.5rem 0 1.5rem;
+}
+
+.hop {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.25rem 1rem 0 0;
+}
+
+.hop .wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.hop .dot {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.hop:last-child .wire {
+  right: auto;
+  width: 0;
+}
+
+.hop:last-child .dot {
+  background: var(--link);
+  outline: 3px solid color-mix(in srgb, var(--link) 20%, transparent);
+}
+
+.hop .kind {
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.hop .name {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.trace .note {
+  font-size: 0.875rem;
+  color: var(--soft);
+  max-width: 36rem;
+}
+
+/* ---------- Page transitions ---------- */
+
+/* Clicking a piece of work grows its image into the detail page's image.
+   Browsers without cross-document view transitions just navigate. */
+@view-transition {
+  navigation: auto;
+}
+
+.shot {
+  view-transition-class: shot;
+}
+
+::view-transition-group(.shot) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+::view-transition-old(.shot),
+::view-transition-new(.shot) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 760px) {
@@ -452,6 +556,16 @@ code {
 
   .top nav {
     gap: 1rem;
+  }
+
+  .trace ol {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hop:last-child .wire {
+    width: auto;
+    right: 0;
   }
 
   .top nav a[href$='#about'] {

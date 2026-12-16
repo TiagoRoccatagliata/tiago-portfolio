@@ -66,8 +66,8 @@
           </div>
         </dl>
 
-        <figure class="shot wide">
-          <video autoplay muted loop playsinline poster="/src/media/agrosistemas.jpg">
+        <figure class="shot wide" style="view-transition-name: shot-agrosistemas">
+          <video muted loop playsinline preload="none" poster="/src/media/agrosistemas.jpg">
             <source src="/src/media/agrosistemas.mp4" type="video/mp4" />
           </video>
         </figure>
@@ -145,6 +145,39 @@
         </section>
 
         <section class="block">
+          <h2>A trace</h2>
+          <div class="trace">
+            <p class="ask">What does the Save button on the invoice form end up writing?</p>
+            <ol>
+              <li class="hop">
+                <span class="wire"></span><span class="dot"></span>
+                <span class="kind">Form event</span>
+                <span class="name">cmdGrabar_Click</span>
+              </li>
+              <li class="hop">
+                <span class="wire"></span><span class="dot"></span>
+                <span class="kind">Module procedure</span>
+                <span class="name">GrabarComprobante</span>
+              </li>
+              <li class="hop">
+                <span class="wire"></span><span class="dot"></span>
+                <span class="kind">Stored procedure</span>
+                <span class="name">Comprobantes_ABM</span>
+              </li>
+              <li class="hop">
+                <span class="wire"></span><span class="dot"></span>
+                <span class="kind">Table</span>
+                <span class="name">Comprobantes</span>
+              </li>
+            </ol>
+            <p class="note">
+              The kind of path an agent can now follow through the legacy code. Names here are
+              made up; the real graph holds about 17,000 procedures.
+            </p>
+          </div>
+        </section>
+
+        <section class="block">
           <h2>What the audits caught</h2>
           <dl class="rows decisions">
             <div>
@@ -188,5 +221,6 @@
     </div>
 
     <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/trace.ts"></script>
   </body>
 </html>
